@@ -22,21 +22,47 @@ Make sure to check out the https://hackclub.enterprise.slack.com/docs/T0266FRGM/
     })
 
 
-
     app.message('meow', async ({ event, say }) => {
         if (event.channel === process.env.CHANNEL_ID) {
             await say(`meow mrrp :3`)
         }
     })
+    app.message('miau', async ({ event, say }) => {
+        if (event.channel === process.env.CHANNEL_ID) {
+            await say(`meow mrrp :3`)
+        }
+    })
+    app.message('mreow', async ({ event, say }) => {
+        if (event.channel === process.env.CHANNEL_ID) {
+            await say(`meow mrrp :3`)
+        }
+    })
+    app.message('purr', async ({ event, say }) => {
+        if (event.channel === process.env.CHANNEL_ID) {
+            await say(`purrrrrr >w<`)
+        }
+    })
+    app.message('mew', async ({ event, say }) => {
+        if (event.channel === process.env.CHANNEL_ID) {
+            await say(`meow mrrp :3`)
+        }
+    })
+    app.message(':3c', async ({ event, say }) => {
+        if (event.channel === process.env.CHANNEL_ID) {
+            await say(`:3c`)
+        }
+    })
 
 
-
-    app.command('/kibbilicious-meow', async ({ command, ack, respond }) => {
+    app.command('/kibb-meow', async ({ command, ack, respond }) => {
         await ack();
 
-        await respond(`mreow :3`);
+        await app.client.chat.postMessage({
+        channel: command.channel_id,
+        text: "mreow :3"
+        });
+        
     });
-
 
 
     await app.start(process.env.PORT || 3000);
